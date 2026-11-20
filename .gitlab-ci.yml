@@ -23,9 +23,9 @@ stages:
 variables:
   # --- Registry default (validate-only sets preflight to alpine/k8s by default) ---
   IMAGE_REGISTRY: "harbor.focuscell.org"
-  # Node 22 LTS for the preflight lint and the build job, via the dockerhub proxy.
-  PREFLIGHT_IMAGE: "${IMAGE_REGISTRY}/dockerhub-proxy/library/node:22-alpine"
-  BUILD_IMAGE: "${IMAGE_REGISTRY}/dockerhub-proxy/library/node:22-alpine"
+  # Node 26 LTS (matches .github/workflows/pages.yml) for the preflight lint and the build job, via the dockerhub proxy.
+  PREFLIGHT_IMAGE: "${IMAGE_REGISTRY}/dockerhub-proxy/library/node:26-alpine"
+  BUILD_IMAGE: "${IMAGE_REGISTRY}/dockerhub-proxy/library/node:26-alpine"
   # validate-only requires a lint command. No Markdown linter is wired yet —
   # source-assurance for this repo is the `build` job's docs:build. Keep preflight
   # a cheap registry/no-op so it doesn't duplicate the build job's npm ci.

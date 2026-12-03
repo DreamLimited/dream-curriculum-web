@@ -46,6 +46,9 @@ build:
     # to `git log` per page (which fails on this non-root node image).
     - npm ci --no-audit --no-fund
     - npm run docs:build
+    # Guard the CI contract itself (default-branch build rule, docs:build) so a
+    # later edit to this file cannot silently stop default-branch pipelines.
+    - node --test scripts/ci-config.test.mjs
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
       when: always

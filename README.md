@@ -13,6 +13,28 @@ that repo, so run it only on a machine that has it). The version of the publishe
 content is in `docs/VERSION`. Read `docs/CLAUDE.md` and `docs/AGENTS.md` before
 editing any lesson: the doctrine layer is stack-agnostic by rule.
 
+## Stage a full curriculum update
+
+The Rust generator reads a reviewed, clean export of the curriculum and writes a
+new directory outside that export. Use Rust 1.88 or later. From the site root,
+with the sibling repository beside this one, run
+
+```sh
+stage=$(mktemp -d)
+mkdir "$stage/source"
+git -C ../dream-curriculum archive HEAD | tar -x -C "$stage/source"
+rustc --edition=2024 -O scripts/gen-content.rs -o "$stage/gen-content"
+"$stage/gen-content" "$stage/source" "$stage/output"
+diff -qr docs "$stage/output"
+```
+
+Review the differences before copying any lesson or asset. The output is a
+source mirror with section indexes. It may include repository metadata.
+Keep the site's landing page, configuration and download library intact.
+The generator refuses existing destinations and symbolic links. Discard
+incomplete staging output after an error. The Pages build never runs this
+command. The separate doctrine-only script copies just the doctrine section.
+
 ## Run it
 
 ```sh

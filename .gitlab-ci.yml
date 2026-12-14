@@ -55,3 +55,17 @@ build:
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
       when: always
     # Plain feature-branch push pipelines stay empty (validate-only canary note).
+
+content-generator:
+  stage: preflight
+  image: rust:1.99.1-trixie@sha256:4c4c8ec55be09785e6d6ac45ea9853525a73c15db74009100ac08952e773dfb8
+  script:
+    - rustc --edition=2024 --test scripts/gen-content.rs -o /tmp/content-tests
+    - /tmp/content-tests
+    - rustc --edition=2024 -O scripts/gen-content.rs -o /tmp/gen-content
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event" || $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+      changes:
+        - scripts/gen-content.rs
+        - scripts/content_tests.rs
+        - .gitlab-ci.yml
